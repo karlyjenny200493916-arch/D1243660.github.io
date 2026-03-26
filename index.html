@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>經典五子棋</title>
+    <meta name="description" content="好玩的網頁版五子棋，和朋友一起來下棋吧！">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>經典五子棋</h1>
+            <p>玩法說明：黑白雙方輪流在格內落子，任一方先達成「橫向、直向或斜向連續五子」即獲得勝利。</p>
+        </header>
+
+        <main>
+            <div id="game-status" class="status-box">
+                <h2>目前輪到：<span id="current-player" class="player-black-text">黑子 (先手)</span></h2>
+            </div>
+            
+            <div class="board-wrapper">
+                <div id="board" class="board"></div>
+            </div>
+            
+            <div class="controls">
+                <button id="restart-btn" class="primary-btn">重新開始遊戲</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

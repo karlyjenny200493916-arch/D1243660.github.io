@@ -1,0 +1,187 @@
+:root {
+    --bg-color: #f0f2f5;
+    --text-color: #333;
+    --board-bg: #e3c498;    /* 木板色 */
+    --board-border: #4a331c;
+    --line-color: #8c6a46;  /* 格線顏色 */
+    --black-piece: #222;
+    --white-piece: #f9f9f9;
+    --primary-color: #2b6cb0;
+    --primary-hover: #1e4e8c;
+    --cell-size: 32px;
+}
+
+@media (max-width: 600px) {
+    :root {
+        --cell-size: 21px; /* 適合手機的格子大小 */
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', '微軟正黑體', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    max-width: 100%;
+    width: 600px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    color: #1a202c;
+}
+
+header p {
+    font-size: 0.95rem;
+    color: #4a5568;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.status-box {
+    margin-bottom: 25px;
+    padding: 12px;
+    background: #e2e8f0;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+}
+
+.status-box h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.player-black-text {
+    color: #000;
+}
+
+.player-white-text {
+    color: #718096;
+}
+
+.win-text {
+    color: #e53e3e;
+    animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.board-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+    overflow-x: auto;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(15, var(--cell-size));
+    grid-template-rows: repeat(15, var(--cell-size));
+    background-color: var(--board-bg);
+    border: 3px solid var(--board-border);
+    padding: 5px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.1), 0 8px 24px rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+}
+
+.cell {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    border: 1px solid var(--line-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    /* 點擊範圍大一些會更好按，但此處採用內嵌棋子方式 */
+}
+
+/* 顯示滑鼠懸停位置，有助於玩家落子 */
+.cell:hover::after {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 60%;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+/* 棋子樣式 */
+.piece {
+    width: 85%;
+    height: 85%;
+    border-radius: 50%;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    animation: drop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes drop {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.piece.black {
+    background-color: var(--black-piece);
+    /* 提供一點點漸層模擬光澤 */
+    background-image: radial-gradient(circle at 30% 30%, #555, #000);
+}
+
+.piece.white {
+    background-color: var(--white-piece);
+    background-image: radial-gradient(circle at 30% 30%, #fff, #ddd);
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.controls {
+    margin-top: 10px;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    box-shadow: 0 4px 6px rgba(43, 108, 176, 0.2);
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 10px rgba(43, 108, 176, 0.3);
+}
+
+.primary-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(43, 108, 176, 0.2);
+}
